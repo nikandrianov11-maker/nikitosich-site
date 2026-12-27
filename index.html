@@ -172,6 +172,9 @@ body.locked .route-toolbar,body.locked .quick-nav{visibility:hidden;pointer-even
 :where(#view-home) .about__skills img:hover{opacity:1;filter:none}
 
 /* Favorite */
+:where(#view-home) .fav__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1000px;margin:0 auto}
+:where(#view-home) .fav__grid .fav__link{width:100%}
+@media(max-width:600px){:where(#view-home) .fav__grid{grid-template-columns:1fr;gap:18px}}
 :where(#view-home) .fav__link{display:block;position:relative;z-index:2;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 60px rgba(0,0,0,.35);max-width:1000px;margin:0 auto;transition:.4s;background:linear-gradient(135deg,#1a1a2e,#2d2d44);aspect-ratio:16/9}
 :where(#view-home) .fav__link:hover{transform:translateY(-6px)}
 :where(#view-home) .fav__img,.youtube-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s}
@@ -399,7 +402,8 @@ body.locked .route-toolbar,body.locked .quick-nav{visibility:hidden;pointer-even
 :where(#view-portfolio) .section__head h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;text-transform:uppercase}
 :where(#view-portfolio) .section__head span{color:var(--dim);font-size:.9rem;margin-left:auto}
 :where(#view-portfolio) .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
-:where(#view-portfolio) .vgrid--single{grid-template-columns:1fr;max-width:1000px;margin:0 auto}
+:where(#view-portfolio) .vgrid--single{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1000px;margin:0 auto}
+@media(max-width:600px){:where(#view-portfolio) .vgrid--single{grid-template-columns:1fr}}
 :where(#view-portfolio) .vcard{background:#1b2330;border:1px solid #46556b;border-radius:12px;overflow:hidden;transition:.35s;cursor:pointer;position:relative;display:flex;flex-direction:column}
 :where(#view-portfolio) .vcard:hover{transform:translateY(-4px);border-color:#9bb7fa}
 :where(#view-portfolio) .vcard__thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#1a1a2e,#2d2d44);overflow:hidden}
@@ -801,7 +805,7 @@ html.lite{scroll-behavior:auto}
           <a class="nav__logo" href="#/home">Nikitosich</a>
           <ul class="nav__list">
             <li><a class="nav__link" href="#/home/about">Обо мне</a></li>
-            <li><a class="nav__link" href="#/home/favorite">Любимая работа</a></li>
+            <li><a class="nav__link" href="#/home/favorite">Любимые работы</a></li>
             <li><a class="nav__link" href="#/home/pack">Пак для монтажа</a></li>
             <li><a class="nav__link" href="#/home/join">В команду</a></li>
             <li><a class="nav__link" href="#/home/reviews">Отзывы</a></li>
@@ -887,11 +891,17 @@ html.lite{scroll-behavior:auto}
 
       <section id="home-favorite">
         <div class="container">
-          <h2 class="title">Любимая <span class="a">работа</span></h2>
-          <a class="fav__link" href="https://youtu.be/2rd3-0kkmhQ" rel="noopener noreferrer" target="_blank">
-            <img alt="Любимая работа" class="fav__img" decoding="async" loading="lazy" src="img/images/favorite.jpg"/>
-            <div class="fav__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
-          </a>
+          <h2 class="title">ЛЮБИМЫЕ <span class="a">РАБОТЫ</span></h2>
+          <div class="fav__grid">
+            <a class="fav__link" href="https://youtu.be/2rd3-0kkmhQ" rel="noopener noreferrer" target="_blank" aria-label="Открыть первую любимую работу на YouTube">
+              <img alt="Любимая работа" class="fav__img" decoding="async" loading="lazy" src="img/images/favorite.jpg"/>
+              <div class="fav__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
+            </a>
+            <a class="fav__link" href="https://youtu.be/tGDP0nYeYiA" data-video-id="tGDP0nYeYiA" data-cover="img/images/favorite-2.jpg" rel="noopener noreferrer" target="_blank" aria-label="Открыть вторую любимую работу на YouTube">
+              <img alt="Обложка новой любимой работы" class="fav__img" decoding="async" loading="lazy" src="img/images/favorite-2.jpg"/>
+              <div class="fav__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg></div>
+            </a>
+          </div>
         </div>
       </section>
 
@@ -1209,8 +1219,8 @@ html.lite{scroll-behavior:auto}
     <section class="section" id="portfolio-favorite">
       <div class="container">
         <div class="section__head">
-          <h2>❤️ Любимое видео</h2>
-          <span>Работа, которой я особенно горжусь</span>
+          <h2>❤️ ЛЮБИМЫЕ РАБОТЫ</h2>
+          <span>Работы, которыми я особенно горжусь</span>
         </div>
         <div class="vgrid vgrid--single" data-grid="favorite"></div>
       </div>
@@ -1582,7 +1592,8 @@ window.Site = (() => {
   'use strict';
   const VIDEOS = {
     favorite: [
-      { type: 'youtube', id: '2rd3-0kkmhQ', poster: 'img/images/favorite.jpg', title: 'УМИРАЕМ Со СМЕХА В RV СРИ YET!', desc: 'Мой самый любимый проект — динамичный игровой монтаж.', badge: '❤️ Любимое', tag: 'YouTube' }
+      { type: 'youtube', id: '2rd3-0kkmhQ', poster: 'img/images/favorite.jpg', title: 'УМИРАЕМ Со СМЕХА В RV СРИ YET!', desc: 'Мой самый любимый проект — динамичный игровой монтаж.', badge: '❤️ Любимое', tag: 'YouTube' },
+      { type: 'youtube', id: 'tGDP0nYeYiA', cover: 'img/images/favorite-2.jpg', title: 'Новая любимая работа', desc: 'Ещё одна работа, которой я горжусь.', badge: '❤️ Любимое', tag: 'YouTube' }
     ],
     motion: [
       { type: 'mp4', src: 'videos/training-game-editing.mp4', title: 'Игровой монтаж', desc: 'Короткий ролик с динамичным монтажом', badge: 'Motion', tag: 'Монтаж' },
@@ -2031,15 +2042,21 @@ window.Site = (() => {
   });
 
   // Portfolio video thumbnails & MP4 first-frame loader
-  function thumbnail(container, id, label){
+  function thumbnail(container, id, label, cover){
     const old = container.querySelector('img,.image-placeholder'); if (old) old.remove();
     const img = document.createElement('img'); img.className = 'youtube-cover'; img.alt = 'Превью: ' + label; img.loading = 'lazy'; img.decoding = 'async';
-    let fb = false;
+    const sources = [
+      ...(cover ? [cover] : []),
+      'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/maxresdefault.jpg',
+      'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg'
+    ];
+    let sourceIndex = 0;
     img.addEventListener('error', () => {
-      if (!fb) { fb = true; img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg'; }
-      else { img.remove(); }
+      sourceIndex += 1;
+      if (sourceIndex < sources.length) img.src = sources[sourceIndex];
+      else img.remove();
     });
-    img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/maxresdefault.jpg';
+    img.src = sources[sourceIndex];
     container.prepend(img);
     const shade = document.createElement('div'); shade.className = 'youtube-shade'; container.append(shade);
   }
@@ -2055,11 +2072,12 @@ window.Site = (() => {
   document.querySelectorAll('#view-portfolio .vcard').forEach(card => {
     const data = window.STUDIO_VIDEOS?.[card.dataset.key]?.[Number(card.dataset.index)]; if (!data) return;
     const target = card.querySelector('.vcard__thumb');
-    if (data.type === 'youtube') thumbnail(target, data.id, data.title);
+    if (data.type === 'youtube') thumbnail(target, data.id, data.title, data.cover);
     if (data.type === 'mp4') frame(target, data.src);
   });
-  const favorite = document.querySelector('#home-favorite .fav__link');
-  if (favorite) thumbnail(favorite, '2rd3-0kkmhQ', 'Любимая работа');
+  document.querySelectorAll('#home-favorite .fav__link').forEach((favorite, index) => {
+    thumbnail(favorite, favorite.dataset.videoId || '2rd3-0kkmhQ', index === 0 ? 'Любимая работа' : 'Новая любимая работа', favorite.dataset.cover);
+  });
 
   let active = 0; const queue = [];
   function pump(){ while (active < 2 && queue.length) { const it = queue.shift(); if (!it.started) load(it); } }
